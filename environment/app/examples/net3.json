@@ -1,0 +1,35 @@
+{
+ "classes": {
+  "gpu-a": 3
+ },
+ "events": [
+  {
+   "type": "submit",
+   "job_id": "big",
+   "class": "gpu-a",
+   "quantity": 3,
+   "priority": 2
+  },
+  {
+   "type": "submit",
+   "job_id": "small",
+   "class": "gpu-a",
+   "quantity": 1,
+   "priority": 4
+  },
+  {
+   "type": "capacity_change",
+   "class": "gpu-a",
+   "delta": -1
+  },
+  {
+   "type": "cancel",
+   "job_id": "small"
+  },
+  {
+   "type": "capacity_change",
+   "class": "gpu-a",
+   "delta": 1
+  }
+ ]
+}

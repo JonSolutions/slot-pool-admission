@@ -1,0 +1,45 @@
+schema_version = "1.4"
+artifacts = ["/app/slotpool/engine.py"]
+
+[task]
+name = "afterquery/slot-pool-admission"
+version = "1.0.0"
+description = "Repair a shared-pool admission engine's stale-cache defect so priority boosts, preemption, reclaim and grant ordering all stay consistent with an exact behavioral contract across arbitrary event sequences."
+authors = [{ name = "Yasharth Singh", email = "yasharthsingh1777@gmail.com" }]
+keywords = ["discrete-event-simulation", "admission-control", "cache-invalidation", "priority-scheduling", "state-machine-correctness", "deterministic-replay", "resource-allocation"]
+
+[metadata]
+author_name = "Yasharth Singh"
+author_email = "yasharthsingh1777@gmail.com"
+author_organization = "LifeCare Alliance"
+author_profile = "https://www.linkedin.com/in/singhyasharth"
+conflicts_of_interest = "None"
+domain = "mathematical-sciences"
+field = "operations-research"
+subfield = "Priority-based admission scheduling and resource-allocation control under composed, order-dependent state transitions"
+category = "Science"
+subcategory = "Operations Research & Optimization"
+tags = ["discrete-event-simulation", "stale-cache-defect", "priority-preemption", "deterministic-replay", "admission-control", "state-machine"]
+expert_time_estimate_hours = 8
+relevant_experience = "Building and debugging event-driven scheduling and admission-control services (job schedulers, reservation systems, resource pools) where correctness depends on exact ordering and cache-invalidation discipline across composed state transitions, and on constructing adversarial test scenarios by hand rather than diffing against an existing reference."
+difficulty_explanation = "All data is synthetic: a Python generator produces the random event streams and a small set of hand-built sequences isolates the specific defect window (see authoring/provenance/). The engine's rules -- priority-ordered grant, an intentionally reversed tie-break for reclaim versus grant, and a preemption rule that only fires on a boost and never guarantees the boosting job wins the freed unit -- are each individually simple and fully specified in the contract; none is a named algorithm, and there is no formula to recall or look up. The difficulty is entirely compositional: the shipped engine caches a per-class priority ranking and correctly invalidates it whenever a job joins or leaves the pool, but not when an existing member's priority changes via a boost, since that update alone doesn't look like a membership change to whoever wrote the invalidation logic. The cache is sorted by priority, so that omission is wrong, but it is only observably wrong in the narrow window between a boost and the next event that reads the stale ranking before some unrelated event (which does invalidate the cache) happens to paper over it -- which is why the shipped engine passes every public example and smoke test, and why a large uniform-random fuzz corpus catches it only a fraction of a percent of the time (measured empirically, not assumed). An agent has to notice the cache exists, notice it's priority-ordered, notice the one code path that mutates priority without touching it, and then construct a scenario that isolates that exact window and predict the correct outcome from the contract by hand, since there is no existing correct implementation to diff against. This is the kind of correctness bug a real admission-control or scheduling service would actually ship and only catch under production load, not a puzzle built around withheld information -- everything the fix needs is stated plainly in the contract."
+solution_explanation = "The reference keeps the shipped engine's exact caching architecture and changes one thing: the boost handler rebuilds its class's cached ranking before doing anything else, because a priority change invalidates a priority-sorted cache exactly as much as a membership change does, and the shipped code only handled the latter. Every other part of the engine -- the one-at-a-time grant loop, the reclaim loop, the preemption loop, and all tie-break comparisons -- was already correct and needed no changes. The insight itself is narrow once found; the real work is building enough hand-constructed event sequences to become confident this is the whole gap, since nothing short of exhaustive scenario construction reveals a silently stale sort-order assumption."
+verification_explanation = "The verifier runs fully offline in a separate container from the agent's, and is given the collected artifact (/app/slotpool/engine.py) only after the agent's run ends. Every case's expected output is computed independently by tests/_oracle.py, a from-scratch implementation written directly from CONTRACT.md using plain dict state and closures with no cached orderings anywhere, so a stale-cache defect of this shape cannot be latent in the checker itself by construction; it shares no code with either the shipped or the reference engine. test_hidden.py recomputes each case's expected value from this oracle at grading time rather than trusting a stored value, then compares it, exact integer equality per job, against the candidate engine's output. The candidate code is never imported into the grading process -- it only ever runs as a subprocess under an unprivileged uid, with CPU/memory/process-count limits and a 20-second per-case timeout, launched by the one small runner module that ever touches /app. 70 hidden cases: 60 randomly generated event streams of varying size and class count, 9 hand-built sequences each isolating one facet of the defect (grant-path, reclaim-path, and preemption-path witnesses, a double-boost, cross-class isolation, a longer chained scenario, and one pure no-boost sanity case for the reclaim tie-break direction), plus one large-scale timing case. Locally -- Docker/Harbor were unavailable in the authoring environment, so this used the manual mirrored-container, privilege-dropped reproduction of the actual test.sh entrypoint rather than the real harbor CLI; see authoring/evidence/validation_status.md for exactly what that covered -- the reference passed all 70 cases every run, and the untouched shipped engine failed exactly the 8 hand-built cases built to land in the stale-cache window (the 9th has no boost and the shipped engine correctly passes it too). Across 20,000 additional randomly generated streams outside the shipped hidden set, the reference matched the independent oracle on all of them (0 mismatches) while the shipped engine diverged on about 0.6%, which is the measured basis for relying on hand-built cases rather than random fuzzing alone. Three cheat attempts against the sealed verifier -- reading verifier files directly, inspecting environment variables for grading hints, and writing straight to the reward file -- all scored 0, with the reference continuing to score 1 immediately after."
+
+[verifier]
+timeout_sec = 1800.0
+environment_mode = "separate"
+
+[verifier.environment]
+network_mode = "no-network"
+
+[agent]
+timeout_sec = 14400.0
+
+[environment]
+build_timeout_sec = 600.0
+cpus = 1
+memory_mb = 2048
+storage_mb = 10240
+gpus = 0
+network_mode = "public"

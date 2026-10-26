@@ -1,0 +1,54 @@
+{
+ "input": {
+  "classes": {
+   "c0": 2,
+   "c1": 6,
+   "c2": 8,
+   "c3": 2,
+   "c4": 5
+  },
+  "events": [
+   {
+    "type": "submit",
+    "job_id": "j0",
+    "class": "c0",
+    "quantity": 1,
+    "priority": 0
+   },
+   {
+    "type": "submit",
+    "job_id": "j1",
+    "class": "c3",
+    "quantity": 1,
+    "priority": 5
+   },
+   {
+    "type": "submit",
+    "job_id": "j2",
+    "class": "c4",
+    "quantity": 1,
+    "priority": 1
+   },
+   {
+    "type": "submit",
+    "job_id": "j3",
+    "class": "c1",
+    "quantity": 1,
+    "priority": 3
+   },
+   {
+    "type": "capacity_change",
+    "class": "c2",
+    "delta": 7
+   }
+  ]
+ },
+ "expected": {
+  "jobs": {
+   "j0": 1,
+   "j1": 1,
+   "j2": 1,
+   "j3": 1
+  }
+ }
+}

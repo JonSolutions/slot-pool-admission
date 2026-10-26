@@ -1,0 +1,83 @@
+{
+ "input": {
+  "classes": {
+   "c0": 0,
+   "c1": 0,
+   "c2": 1
+  },
+  "events": [
+   {
+    "type": "submit",
+    "job_id": "j0",
+    "class": "c0",
+    "quantity": 4,
+    "priority": 11
+   },
+   {
+    "type": "capacity_change",
+    "class": "c2",
+    "delta": -1
+   },
+   {
+    "type": "boost",
+    "job_id": "j0",
+    "priority": 12
+   },
+   {
+    "type": "boost",
+    "job_id": "j0",
+    "priority": 15
+   },
+   {
+    "type": "cancel",
+    "job_id": "j0"
+   },
+   {
+    "type": "capacity_change",
+    "class": "c0",
+    "delta": 0
+   },
+   {
+    "type": "capacity_change",
+    "class": "c0",
+    "delta": 0
+   },
+   {
+    "type": "capacity_change",
+    "class": "c1",
+    "delta": 0
+   },
+   {
+    "type": "submit",
+    "job_id": "j1",
+    "class": "c1",
+    "quantity": 3,
+    "priority": 16
+   },
+   {
+    "type": "capacity_change",
+    "class": "c1",
+    "delta": 1
+   },
+   {
+    "type": "capacity_change",
+    "class": "c2",
+    "delta": 1
+   },
+   {
+    "type": "submit",
+    "job_id": "j2",
+    "class": "c1",
+    "quantity": 5,
+    "priority": 11
+   }
+  ]
+ },
+ "expected": {
+  "jobs": {
+   "j0": 0,
+   "j1": 1,
+   "j2": 0
+  }
+ }
+}

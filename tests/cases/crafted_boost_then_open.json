@@ -1,0 +1,39 @@
+{
+ "input": {
+  "classes": {
+   "gpu-a": 0
+  },
+  "events": [
+   {
+    "type": "submit",
+    "job_id": "A",
+    "class": "gpu-a",
+    "quantity": 1,
+    "priority": 1
+   },
+   {
+    "type": "submit",
+    "job_id": "B",
+    "class": "gpu-a",
+    "quantity": 1,
+    "priority": 1
+   },
+   {
+    "type": "boost",
+    "job_id": "B",
+    "priority": 5
+   },
+   {
+    "type": "capacity_change",
+    "class": "gpu-a",
+    "delta": 1
+   }
+  ]
+ },
+ "expected": {
+  "jobs": {
+   "A": 0,
+   "B": 1
+  }
+ }
+}

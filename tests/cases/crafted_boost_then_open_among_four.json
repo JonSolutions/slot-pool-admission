@@ -1,0 +1,55 @@
+{
+ "input": {
+  "classes": {
+   "gpu-a": 0
+  },
+  "events": [
+   {
+    "type": "submit",
+    "job_id": "A",
+    "class": "gpu-a",
+    "quantity": 1,
+    "priority": 2
+   },
+   {
+    "type": "submit",
+    "job_id": "B",
+    "class": "gpu-a",
+    "quantity": 1,
+    "priority": 2
+   },
+   {
+    "type": "submit",
+    "job_id": "C",
+    "class": "gpu-a",
+    "quantity": 1,
+    "priority": 2
+   },
+   {
+    "type": "submit",
+    "job_id": "D",
+    "class": "gpu-a",
+    "quantity": 1,
+    "priority": 2
+   },
+   {
+    "type": "boost",
+    "job_id": "D",
+    "priority": 9
+   },
+   {
+    "type": "capacity_change",
+    "class": "gpu-a",
+    "delta": 1
+   }
+  ]
+ },
+ "expected": {
+  "jobs": {
+   "A": 0,
+   "B": 0,
+   "C": 0,
+   "D": 1
+  }
+ }
+}

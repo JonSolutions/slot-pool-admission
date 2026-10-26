@@ -1,0 +1,173 @@
+{
+ "input": {
+  "classes": {
+   "c0": 0
+  },
+  "events": [
+   {
+    "type": "capacity_change",
+    "class": "c0",
+    "delta": 0
+   },
+   {
+    "type": "submit",
+    "job_id": "j0",
+    "class": "c0",
+    "quantity": 1,
+    "priority": 12
+   },
+   {
+    "type": "boost",
+    "job_id": "j0",
+    "priority": 13
+   },
+   {
+    "type": "cancel",
+    "job_id": "j0"
+   },
+   {
+    "type": "capacity_change",
+    "class": "c0",
+    "delta": 0
+   },
+   {
+    "type": "submit",
+    "job_id": "j1",
+    "class": "c0",
+    "quantity": 1,
+    "priority": 16
+   },
+   {
+    "type": "submit",
+    "job_id": "j2",
+    "class": "c0",
+    "quantity": 1,
+    "priority": 4
+   },
+   {
+    "type": "boost",
+    "job_id": "j2",
+    "priority": 7
+   },
+   {
+    "type": "boost",
+    "job_id": "j2",
+    "priority": 11
+   },
+   {
+    "type": "boost",
+    "job_id": "j1",
+    "priority": 20
+   },
+   {
+    "type": "cancel",
+    "job_id": "j1"
+   },
+   {
+    "type": "cancel",
+    "job_id": "j2"
+   },
+   {
+    "type": "capacity_change",
+    "class": "c0",
+    "delta": 0
+   },
+   {
+    "type": "capacity_change",
+    "class": "c0",
+    "delta": 0
+   },
+   {
+    "type": "capacity_change",
+    "class": "c0",
+    "delta": 0
+   },
+   {
+    "type": "capacity_change",
+    "class": "c0",
+    "delta": 0
+   },
+   {
+    "type": "capacity_change",
+    "class": "c0",
+    "delta": 0
+   },
+   {
+    "type": "capacity_change",
+    "class": "c0",
+    "delta": 0
+   },
+   {
+    "type": "capacity_change",
+    "class": "c0",
+    "delta": 0
+   },
+   {
+    "type": "submit",
+    "job_id": "j3",
+    "class": "c0",
+    "quantity": 1,
+    "priority": 5
+   },
+   {
+    "type": "capacity_change",
+    "class": "c0",
+    "delta": 0
+   },
+   {
+    "type": "boost",
+    "job_id": "j3",
+    "priority": 7
+   },
+   {
+    "type": "submit",
+    "job_id": "j4",
+    "class": "c0",
+    "quantity": 1,
+    "priority": 16
+   },
+   {
+    "type": "boost",
+    "job_id": "j4",
+    "priority": 17
+   },
+   {
+    "type": "boost",
+    "job_id": "j3",
+    "priority": 9
+   },
+   {
+    "type": "boost",
+    "job_id": "j3",
+    "priority": 10
+   },
+   {
+    "type": "cancel",
+    "job_id": "j4"
+   },
+   {
+    "type": "boost",
+    "job_id": "j3",
+    "priority": 11
+   },
+   {
+    "type": "boost",
+    "job_id": "j3",
+    "priority": 15
+   },
+   {
+    "type": "cancel",
+    "job_id": "j3"
+   }
+  ]
+ },
+ "expected": {
+  "jobs": {
+   "j0": 0,
+   "j1": 0,
+   "j2": 0,
+   "j3": 0,
+   "j4": 0
+  }
+ }
+}
